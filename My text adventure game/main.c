@@ -27,5 +27,6 @@
 int main(void)
 {
     system("ctl");
+    print_logo();
     return 0;
 }
