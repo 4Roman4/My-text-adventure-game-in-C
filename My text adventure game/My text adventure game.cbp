@@ -31,6 +31,14 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="graphics.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="graphics.h" />
+		<Unit filename="logic.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="logic.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
