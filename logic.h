@@ -22,4 +22,4 @@ enum items
 void clear_text(char *tmp);
 
 // Get user input (data)
-unsigned float user_input_logic(void);
+float user_input_logic(void);

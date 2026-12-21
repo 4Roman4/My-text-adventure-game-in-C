@@ -24,6 +24,9 @@
     //  3. Ending
     //      3.1. User wins the game by escaping the room they are in
 
+    // Right now, the logic is as follows:
+    // logic.c -> graphics.c -> main.c
+
 void intro_scene(void);
 
 enum current_scene
@@ -32,11 +35,11 @@ enum current_scene
     MAIN_ROOM,
     CELLAR,
     EXIT
-}
+};
 
 int main(void)
 {
-    unsigned int scene = INTRO
+    unsigned int scene = INTRO;
 
     while (1)
     {
@@ -62,5 +65,6 @@ void intro_scene(void)
     clear_screen();
     print_logo();
     print_gap();
-    printf("Welcome to my 'Adventure Text Game' that was written with C. I am still learning so there are probably going to be bugs and issues, but I am doing my best and commited to learn even more. Hope you'll enjoy your time!");
+    printf("Welcome to my 'Adventure Text Game' that was written with C. I am still learning so there are probably going to be bugs and issues, but I am doing my best and commited to learn even more. Hope you'll enjoy your time!\n");
+    print_gap();
 }

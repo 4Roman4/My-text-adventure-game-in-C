@@ -1,0 +1,21 @@
+# depslib dependency file v1.0
+1797863001 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/My text adventure game/main.c
+	<stdio.h>
+	<stdlib.h>
+
+1797862952 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/My text adventure game/graphics.c
+	<stdio.h>
+	"graphics.h"
+	"logic.h"
+
+1797862049 /home/roman/Plocha/Programming/codeblocks/adventure-game/My text adventure game/graphics.h
+
+1797862518 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/My text adventure game/logic.c
+	<ctype.h>
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"logic.h"
+
+1797862511 /home/roman/Plocha/Programming/codeblocks/adventure-game/My text adventure game/logic.h
+

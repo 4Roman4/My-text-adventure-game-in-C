@@ -21,9 +21,9 @@ void clear_text(char *tmp)
 }
 
 // Get user input(data)
-unsigned float user_input_logic(void)
+float user_input_logic(void)
 {
-    unsigned float output = 0.0;
+    float output = 0.0;
     char *tmp = malloc(MAX_INPUT_CHARACTERS + 1);
     if (tmp == NULL) return 0.0;
     char *tokens[MAX_TOKENS];
@@ -44,6 +44,12 @@ unsigned float user_input_logic(void)
         unsigned int token_index = 0;
         char *token_tmp = malloc(MAX_INPUT_CHARACTERS + 1);
         if (token_tmp == NULL) return 0.0;
+
+        // TODO: Fix this loop
+        // At this moment, a segmentation fault happens becuase
+        // tokens are not assigned correctly. They get stuck
+        // in the "tmp" variable and then get free'd when the loop
+        // reaches the end.
 
         for (unsigned int i = 0; tmp[i] != NULL; i++)
         {

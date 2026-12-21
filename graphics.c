@@ -71,13 +71,13 @@ void print_help(void)
     printf(WHITE "-----------------------------------------\n" RESET);
     printf(WHITE_BRIGHT "Here are available options to choose from\n" RESET);
     printf(WHITE "-----------------------------------------\n" RESET);
-    printf(YELLOW_BRIGHT ("%-32s", "help") RESET);              printf(WHITE "Prints available commands on screen.\n" RESET);
-    printf(YELLOW_BRIGHT ("%-32s", "play") RESET);              printf(WHITE "Starts or resets the game.\n");
-    printf(YELLOW_BRIGHT ("%-32s", "exit") RESET);              printf(WHITE "Exits the game.\n" RESET);
-    printf(YELLOW_BRIGHT ("%-32s", "move <direction>") RESET);  printf(WHITE "Move character north, south, east or west.\n" RESET);
-    printf(YELLOW_BRIGHT ("%-32s", "inventory") RESET);         printf(WHITE "Check what is in your inventory.\n" RESET);
-    printf(YELLOW_BRIGHT ("%-32s", "use <item>") RESET);        printf(WHITE "Use available item from your inventory.\n" RESET);
-    printf(YELLOW_BRIGHT ("%-32s", "inspect <item>" RESET));    printf(WHITE "Inspect available item from your inventory.\n" RESET);
+    printf(YELLOW_BRIGHT "%-32s", "help" RESET);              printf(WHITE "Prints available commands on screen.\n" RESET);
+    printf(YELLOW_BRIGHT "%-32s", "play" RESET);              printf(WHITE "Starts or resets the game.\n");
+    printf(YELLOW_BRIGHT "%-32s", "exit" RESET);              printf(WHITE "Exits the game.\n" RESET);
+    printf(YELLOW_BRIGHT "%-32s", "move <direction>" RESET);  printf(WHITE "Move character north, south, east or west.\n" RESET);
+    printf(YELLOW_BRIGHT "%-32s", "inventory" RESET);         printf(WHITE "Check what is in your inventory.\n" RESET);
+    printf(YELLOW_BRIGHT "%-32s", "use <item>" RESET);        printf(WHITE "Use available item from your inventory.\n" RESET);
+    printf(YELLOW_BRIGHT "%-32s", "inspect <item>" RESET);    printf(WHITE "Inspect available item from your inventory.\n" RESET);
     print_gap();
 }
 
@@ -85,15 +85,15 @@ void print_help(void)
 void user_input(unsigned int *scene)
 {
     printf(WHITE_BRIGHT "What would you like to do now? -> " RESET);
-    unsigned float output = user_input_logic();
+    float output = user_input_logic();
     unsigned int output_switch_convert = 0;
 
     // Turns out switch in C doesn't support floats
     // and so I will have to do this terribleness
     // for everything to work, that's awesome...
     if (output == 0.1)      {output_switch_convert = HELP;}
-    else if (output == 0.3) {output_switch_convert = EXIT_GAME};
-    else                    {output_switch_convert = 0};
+    else if (output == 0.3) {output_switch_convert = EXIT_GAME;}
+    else                    {output_switch_convert = 0;}
 
     // Work with returned value
     switch (output_switch_convert)
@@ -102,7 +102,7 @@ void user_input(unsigned int *scene)
             print_help();
             break;
         case EXIT_GAME:
-            *scene = EXIT;
+            *scene = 3; // I haven't declated the scenes here, too lazy to re-implement it, screw it
             break;
         default:
             printf("Invalid input. Type 'help' for list of accepted commands.\n");
