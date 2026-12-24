@@ -31,10 +31,10 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
-		<Unit filename="character.c">
+		<Unit filename="logic.c">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="header/character.h" />
+		<Unit filename="logic.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
