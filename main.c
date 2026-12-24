@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "./header/logic.h"
 
     /* How is the game going to work? */
 
@@ -12,6 +13,7 @@
     //      0.6. "exit" should return 0 and close the program at any time during gameplay
     //  1. Character setup
     //      1.1. User should be able to input a name of their own for their character
+    //      1.2. Character will get generated a small array for keeping inventory items
     //      ?? I will have to think about if they should be able to do anything else ??
     //      ?? Maybe track a score ??
     //  2. Gameplay loop
@@ -24,43 +26,12 @@
     //  3. Ending
     //      3.1. User wins the game by escaping the room they are in
 
-void intro_scene(void);
-
-enum current_scene
-{
-    INTRO = 0,
-    MAIN_ROOM,
-    CELLAR,
-    EXIT
-}
-
 int main(void)
 {
-    unsigned int scene = INTRO
+    /* INPUT TEST */
+    char *test = malloc(sizeof(char) * 128 + 1);
+    LOGIC_user_input("Please enter text:", test);
+    printf("%s\n", test);
 
-    while (1)
-    {
-        switch (scene)
-        {
-            case INTRO:
-                intro_scene();
-                break;
-            case EXIT:
-                break;
-        }
-
-        if (scene == EXIT) break;
-        user_input(&scene);
-    }
-
-    printf("Thanks for playing my game!");
     return 0;
-}
-
-void intro_scene(void)
-{
-    clear_screen();
-    print_logo();
-    print_gap();
-    printf("Welcome to my 'Adventure Text Game' that was written with C. I am still learning so there are probably going to be bugs and issues, but I am doing my best and commited to learn even more. Hope you'll enjoy your time!");
 }
