@@ -29,9 +29,10 @@
 int main(void)
 {
     /* INPUT TEST */
-    char *test = malloc(sizeof(char) * 128 + 1);
-    LOGIC_user_input("Please enter text:", test);
-    printf("%s\n", test);
+    unsigned int test[2];
+    LOGIC_process_commands("HeLp north", test);
+    printf("Command 1: %d\n", test[0]);
+    printf("Command 2: %d\n", test[1]);
 
     return 0;
 }
