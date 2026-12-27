@@ -29,10 +29,19 @@
 int main(void)
 {
     /* INPUT TEST */
-    unsigned int test[2];
-    LOGIC_process_commands("HeLp north", test);
-    printf("Command 1: %d\n", test[0]);
-    printf("Command 2: %d\n", test[1]);
+    unsigned int is_running = 1;
+
+    while (is_running == 1)
+    {
+        char *test = malloc(sizeof(char) * 128 + 1);
+        LOGIC_user_input("Please enter text", test);
+        unsigned int test_array[2];
+        LOGIC_process_commands(test, test_array);
+        LOGIC_execute_commands(test_array, &is_running);
+    }
+
+    printf("Thanks for trying my game!\n");
+    printf("Roman Pokorný\n");
 
     return 0;
 }
