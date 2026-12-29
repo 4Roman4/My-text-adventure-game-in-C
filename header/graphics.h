@@ -30,3 +30,6 @@ void GRAF_print_help(void);
 
 // Print 'move'
 void GRAF_print_movement(char* name_of_character, unsigned int direction);
+
+// Prints map and the character's position on terminal
+void GRAF_map(void);

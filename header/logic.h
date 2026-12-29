@@ -30,8 +30,8 @@ void LOGIC_user_input(char *prefix, char *destination);
 // Split string input into an array of two
 void LOGIC_process_commands(char *input, unsigned int *destination);
 
-// Move logic
-unsigned int LOGIC_move(unsigned int way);
-
 // Execute processed commands
 void LOGIC_execute_commands(unsigned int *commands, unsigned int *runtime_condition);
+
+// Move logic
+unsigned int LOGIC_move(unsigned int way);

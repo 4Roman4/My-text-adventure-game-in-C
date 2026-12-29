@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "./header/graphics.h"
+#include "./header/logic.h"
 
 // Print 'help'
 void GRAF_print_help(void)
@@ -55,4 +56,43 @@ void GRAF_print_movement(char* name_of_character, unsigned int direction)
     }
 
     printf(WHITE "%s moved " WHITE_BRIGTH "%s" WHITE ".\n" RST, character, tmp);
+}
+
+// Prints map and the character's position on terminal
+void GRAF_map(void)
+{
+    extern unsigned int current_map;
+
+    switch (current_map)
+    {
+        case HULL:
+
+            const unsigned int width = 5;
+            const unsigned int height = 5;
+            unsigned int map[5][5] =
+            {
+                { WAL, WAL, WAL, WAL, WAL },
+                { WAL,  0,   0,   0,  WAL },
+                { WAL,  0,   0,   0,  WAL },
+                { WAL,  0,   0,   0,  WAL },
+                { WAL, WAL, WAL, WAL, WAL },
+            };
+            extern unsigned int CHAR_pos_hul[2];
+
+            for (unsigned int row = 0; row < width; row++)
+            {
+                for (unsigned int col = 0; col < height; col++)
+                {
+                    const unsigned int current_block = map[row][col];
+                    const unsigned int is_character = CHAR_pos_hul[0] == row && CHAR_pos_hul[1] == col;
+
+                    if      (current_block == WAL)  { printf(WHITE_BRIGTH "0" RST); }
+                    else if (current_block == OBJ)  { printf(YELLOW "B" RST); }
+                    else if (current_block == ENT)  { printf(GREEN_BRIGTH "E" RST); }
+                    else if (is_character)          { printf(YELLOW_BRIGTH "Y" RST); }
+                    else                            { printf(" "); }
+                }
+                printf("\n");
+            }
+    }
 }

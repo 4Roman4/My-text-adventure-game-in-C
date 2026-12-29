@@ -34,7 +34,7 @@ enum LOGIC_input_move
 unsigned int started_playing = 0;
 unsigned int current_map = HULL;
 
-unsigned int char_pos_hull[2] = { 2, 2 };
+unsigned int CHAR_pos_hul[2] = { 2, 2 };
 
 // Get user input
 void LOGIC_user_input(char *prefix, char *destination)
@@ -121,6 +121,11 @@ void LOGIC_process_commands(char *input, unsigned int *destination)
 // Move logic
 unsigned int LOGIC_move(unsigned int way)
 {
+    /*
+        Note to self:
+        Header files are for declaring prototypes only,
+        not actual variables...
+    */
     const unsigned int row = 0;
     const unsigned int col = 1;
     signed int movement[2] = { 0, 0 };
@@ -128,11 +133,11 @@ unsigned int LOGIC_move(unsigned int way)
     switch (way)
     {
         case NORTH:
-            movement[row] += 1;
+            movement[row] -= 1;
             break;
 
         case SOUTH:
-            movement[row] -= 1;
+            movement[row] += 1;
             break;
 
         case EAST:
@@ -157,7 +162,7 @@ unsigned int LOGIC_move(unsigned int way)
                 { WAL, WAL, WAL, WAL, WAL },
             };
 
-            signed int move_check[2] = { char_pos_hull[row], char_pos_hull[col] };
+            signed int move_check[2] = { CHAR_pos_hul[row], CHAR_pos_hul[col] };
             move_check[row] += movement[row];
             move_check[col] += movement[col];
 
@@ -167,8 +172,8 @@ unsigned int LOGIC_move(unsigned int way)
             }
             else
             {
-                char_pos_hull[row] = move_check[row];
-                char_pos_hull[col] = move_check[col];
+                CHAR_pos_hul[row] = move_check[row];
+                CHAR_pos_hul[col] = move_check[col];
                 return 1;
             }
             break;
@@ -201,6 +206,7 @@ void LOGIC_execute_commands(unsigned int *commands, unsigned int *runtime_condit
             {
                 unsigned int move = LOGIC_move(sec_command);
                 (move == 0) ? printf("You can't move that way!\n") : GRAF_print_movement(NULL, sec_command);
+                GRAF_map();
             }
             break;
 
