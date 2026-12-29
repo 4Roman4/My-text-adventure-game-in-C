@@ -28,9 +28,6 @@
 
 int main(void)
 {
-    /* INPUT TEST */
-    unsigned int is_running = 1;
-
     while (is_running == 1)
     {
         char *test = malloc(sizeof(char) * 128 + 1);

@@ -111,6 +111,78 @@ void LOGIC_process_commands(char *input, unsigned int *destination)
     destination[1] = token_2;
 }
 
+// Move logic
+unsigned int LOGIC_move(unsigned int map, unsigned int way)
+{
+    const unsigned int row = 0;
+    const unsigned int col = 1;
+    signed int movement[2] = { 0, 0 };
+
+    switch (way)
+    {
+        case NORTH:
+            movement[row] += 1;
+            break;
+
+        case SOUTH:
+            movement[row] -= 1;
+            break;
+
+        case EAST:
+            movement[col] += 1;
+            break;
+
+        case WEST:
+            movement[col] -= 1;
+            break;
+    }
+
+    switch (map)
+    {
+        case HULL:
+
+            /* The map */
+
+            /*
+                FIXME: 'error: initializer element is not constant'
+
+                The IDE doesn't let me compile the program, because objects
+                in the 'hull' array are not constant. I tried making the array
+                static and making the objects in 'logic.h' for creating
+                map blocks const or static, but that doesn't work. I will
+                have to do a research on that :/
+            */
+            static MAP_area hull[] =
+            {
+                { wall, wall, wall, wall, wall },
+                { wall, floor, floor, floor, wall },
+                { wall, floor, floor, floor, wall },
+                { wall, floor, floor, floor, wall },
+                { wall, wall, wall, wall, wall },
+            };
+            signed int move_check[2] = { char_pos_hull[row], char_pos_hull[col] };
+            move_check[row] += movement[row];
+            move_check[col] += movement[col];
+
+            MAP_area move_position = hull[move_check[row]][move_check[col]];
+            if (move_position->can_walk_on == 0)
+            {
+                return 0;
+            }
+            else
+            {
+                char_pos_hull[row] = move_check[row];
+                char_pos_hull[col] = move_check[col];
+                return 1;
+            }
+            break;
+
+        default:
+            return 0;
+    }
+}
+
+
 // Execute processed commands
 void LOGIC_execute_commands(unsigned int *commands, unsigned int *runtime_condition)
 {
@@ -121,16 +193,20 @@ void LOGIC_execute_commands(unsigned int *commands, unsigned int *runtime_condit
     switch (main_command)
     {
         case HELP:
-            if (sec_command != 0)
+            sec_command != 0 ? printf("%s\n", invalid_command) : GRAF_print_help();
+            break;
+
+        case MOVE:
+            if (sec_command == 0)
             {
                 printf("%s\n", invalid_command);
-                break;
             }
             else
             {
-                GRAF_print_help();
-                break;
+                unsigned int move = LOGIC_move(current_map, sec_command);
+                (move == 0) ? printf("You can't move that way!\n") : GRAF_print_movement(NULL, sec_command);
             }
+            break;
 
         case EXIT:
             *runtime_condition = 0;

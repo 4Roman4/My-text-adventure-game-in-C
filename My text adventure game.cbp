@@ -35,10 +35,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="header/graphics.h" />
+		<Unit filename="header/logic.h" />
 		<Unit filename="logic.c">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="logic.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>

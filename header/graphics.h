@@ -24,3 +24,9 @@
 #define    CYAN_BRIGTH      "\x1b[96m"
 
 #define    RST              "\x1b[0m"
+
+// Print 'help'
+void GRAF_print_help(void);
+
+// Print 'move'
+void GRAF_print_movement(char* name_of_character, unsigned int direction);
