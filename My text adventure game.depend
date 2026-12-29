@@ -19,7 +19,7 @@
 
 1797862511 /home/roman/Plocha/Programming/codeblocks/adventure-game/My text adventure game/logic.h
 
-1798562520 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/main.c
+1798576340 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/main.c
 	<stdio.h>
 	<stdlib.h>
 	"./header/logic.h"
@@ -32,14 +32,14 @@
 	<string.h>
 	"./header/character.h"
 
-1798406698 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/logic.c
+1798575811 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/logic.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	"./header/logic.h"
 	"./header/graphics.h"
 
-1798564080 /home/roman/Plocha/Programming/codeblocks/adventure-game/header/logic.h
+1798576365 /home/roman/Plocha/Programming/codeblocks/adventure-game/header/logic.h
 
 1798437793 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/graphics.c
 	<stdio.h>

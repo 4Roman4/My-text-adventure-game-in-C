@@ -1,4 +1,5 @@
 //#include <ctype.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,6 +30,12 @@ enum LOGIC_input_move
     WEST
 };
 
+// Game logic
+unsigned int started_playing = 0;
+unsigned int current_map = HULL;
+
+unsigned int char_pos_hull[2] = { 2, 2 };
+
 // Get user input
 void LOGIC_user_input(char *prefix, char *destination)
 {
@@ -37,8 +44,8 @@ void LOGIC_user_input(char *prefix, char *destination)
     while (1)
     {
         char tmp[BUFFER_SIZE];
-        strlen(prefix) > 0 ? printf("%s: ", prefix) : printf("");
-        fgets(tmp, (sizeof(char) * BUFFER_SIZE) + 1, stdin);
+        if (strlen(prefix) > 0) printf("%s: ", prefix);
+        fgets(tmp, (sizeof(char) * BUFFER_SIZE), stdin);
 
         unsigned int is_min = strlen(tmp) > MIN_CHARACTER_NAME_LIMIT;
         unsigned int is_max = strlen(tmp) < MAX_CHARACTER_NAME_LIMIT;
@@ -112,7 +119,7 @@ void LOGIC_process_commands(char *input, unsigned int *destination)
 }
 
 // Move logic
-unsigned int LOGIC_move(unsigned int map, unsigned int way)
+unsigned int LOGIC_move(unsigned int way)
 {
     const unsigned int row = 0;
     const unsigned int col = 1;
@@ -137,35 +144,24 @@ unsigned int LOGIC_move(unsigned int map, unsigned int way)
             break;
     }
 
-    switch (map)
+    switch (current_map)
     {
         case HULL:
 
-            /* The map */
-
-            /*
-                FIXME: 'error: initializer element is not constant'
-
-                The IDE doesn't let me compile the program, because objects
-                in the 'hull' array are not constant. I tried making the array
-                static and making the objects in 'logic.h' for creating
-                map blocks const or static, but that doesn't work. I will
-                have to do a research on that :/
-            */
-            static MAP_area hull[] =
+            unsigned int map[5][5] =
             {
-                { wall, wall, wall, wall, wall },
-                { wall, floor, floor, floor, wall },
-                { wall, floor, floor, floor, wall },
-                { wall, floor, floor, floor, wall },
-                { wall, wall, wall, wall, wall },
+                { WAL, WAL, WAL, WAL, WAL },
+                { WAL,  0,   0,   0,  WAL },
+                { WAL,  0,   0,   0,  WAL },
+                { WAL,  0,   0,   0,  WAL },
+                { WAL, WAL, WAL, WAL, WAL },
             };
+
             signed int move_check[2] = { char_pos_hull[row], char_pos_hull[col] };
             move_check[row] += movement[row];
             move_check[col] += movement[col];
 
-            MAP_area move_position = hull[move_check[row]][move_check[col]];
-            if (move_position->can_walk_on == 0)
+            if (map[move_check[row]][move_check[col]] == WAL)
             {
                 return 0;
             }
@@ -203,7 +199,7 @@ void LOGIC_execute_commands(unsigned int *commands, unsigned int *runtime_condit
             }
             else
             {
-                unsigned int move = LOGIC_move(current_map, sec_command);
+                unsigned int move = LOGIC_move(sec_command);
                 (move == 0) ? printf("You can't move that way!\n") : GRAF_print_movement(NULL, sec_command);
             }
             break;
