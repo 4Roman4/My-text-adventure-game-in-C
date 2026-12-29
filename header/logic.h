@@ -17,6 +17,12 @@ enum MAP_blocks
     OBJ       // Object
 };
 
+typedef struct MAP_object
+{
+    char *name;
+    char *description;
+};
+
 #endif // MAP_LOGIC
 
 #ifndef GAME_CONDITIONS

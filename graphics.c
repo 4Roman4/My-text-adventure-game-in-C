@@ -17,6 +17,9 @@ void GRAF_print_help(void)
     printf(YELLOW_BRIGTH "move" WHITE_BRIGTH " <direction>\n" RST);
     printf(WHITE "Moves the character. Possible directions are 'north', 'south', 'east' and 'west'.\n" RST);
 
+    printf(YELLOW_BRIGTH "enter\n" RST);
+    printf(WHITE "When standing on tile with entrance, this command let's character progress through to another area.\n" RST);
+
     printf(YELLOW_BRIGTH "use" WHITE_BRIGTH " <item>\n" RST);
     printf(WHITE "Uses item, if the character has it in its inventory. To look at inventory, use the 'inspect' command.\n" RST);
 
@@ -69,27 +72,20 @@ void GRAF_map(void)
 
             const unsigned int width = 5;
             const unsigned int height = 5;
-            unsigned int map[5][5] =
-            {
-                { WAL, WAL, WAL, WAL, WAL },
-                { WAL,  0,   0,   0,  WAL },
-                { WAL,  0,   0,   0,  WAL },
-                { WAL,  0,   0,   0,  WAL },
-                { WAL, WAL, WAL, WAL, WAL },
-            };
+            extern unsigned int MAP_AREA_hull[5][5];
             extern unsigned int CHAR_pos_hul[2];
 
             for (unsigned int row = 0; row < width; row++)
             {
                 for (unsigned int col = 0; col < height; col++)
                 {
-                    const unsigned int current_block = map[row][col];
+                    const unsigned int current_block = MAP_AREA_hull[row][col];
                     const unsigned int is_character = CHAR_pos_hul[0] == row && CHAR_pos_hul[1] == col;
 
-                    if      (current_block == WAL)  { printf(WHITE_BRIGTH "0" RST); }
+                    if      (is_character)          { printf(YELLOW_BRIGTH "Y" RST); }
+                    else if (current_block == WAL)  { printf(WHITE_BRIGTH "0" RST); }
                     else if (current_block == OBJ)  { printf(YELLOW "B" RST); }
                     else if (current_block == ENT)  { printf(GREEN_BRIGTH "E" RST); }
-                    else if (is_character)          { printf(YELLOW_BRIGTH "Y" RST); }
                     else                            { printf(" "); }
                 }
                 printf("\n");

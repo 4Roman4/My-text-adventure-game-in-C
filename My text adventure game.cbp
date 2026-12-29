@@ -29,7 +29,13 @@
 			</Target>
 		</Build>
 		<Compiler>
+			<Add option="-Winit-self" />
+			<Add option="-Wmain" />
+			<Add option="-Wfatal-errors" />
+			<Add option="-Wextra" />
 			<Add option="-Wall" />
+			<Add option="-std=gnu99" />
+			<Add option="-std=c99" />
 		</Compiler>
 		<Unit filename="graphics.c">
 			<Option compilerVar="CC" />

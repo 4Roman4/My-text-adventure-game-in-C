@@ -16,6 +16,7 @@ enum LOGIC_input_command
     HELP,
     PLAY,
     MOVE,
+    ENTER,
     USE,
     INSPECT,
     EXIT
@@ -34,7 +35,18 @@ enum LOGIC_input_move
 unsigned int started_playing = 0;
 unsigned int current_map = HULL;
 
-unsigned int CHAR_pos_hul[2] = { 2, 2 };
+unsigned int MAP_AREA_hull[5][5] =
+{
+    { WAL, WAL, WAL, WAL, WAL },
+    { WAL, ENT,  0,   0,  WAL },
+// TODO (roman#5#): Think about implementation of how to grab an item and make it dissapear on the map itself
+//                    I
+//                    V
+    { WAL, WAL,  0,  OBJ, WAL },
+    { WAL,  0,   0,   0,  WAL },
+    { WAL, WAL, WAL, WAL, WAL },
+};
+unsigned int CHAR_pos_hul[2] = { 3, 1 };
 
 // Get user input
 void LOGIC_user_input(char *prefix, char *destination)
@@ -105,6 +117,7 @@ void LOGIC_process_commands(char *input, unsigned int *destination)
     else if (strcmp(token[0], "play") == 0)     {token_1 = PLAY;}
     else if (strcmp(token[0], "exit") == 0)     {token_1 = EXIT;}
     else if (strcmp(token[0], "move") == 0)     {token_1 = MOVE;}
+    else if (strcmp(token[0], "enter") == 0)    {token_1 = ENTER;}
     else if (strcmp(token[0], "use") == 0)      {token_1 = USE;}
     else if (strcmp(token[0], "inspect") == 0)  {token_1 = INSPECT;}
 
@@ -126,6 +139,13 @@ unsigned int LOGIC_move(unsigned int way)
         Header files are for declaring prototypes only,
         not actual variables...
     */
+
+    /*
+        ! WARNING !
+        If any changes on maps happen here, they need
+        to be updated in "graphics" C file as well!!!
+    */
+
     const unsigned int row = 0;
     const unsigned int col = 1;
     signed int movement[2] = { 0, 0 };
@@ -153,20 +173,11 @@ unsigned int LOGIC_move(unsigned int way)
     {
         case HULL:
 
-            unsigned int map[5][5] =
-            {
-                { WAL, WAL, WAL, WAL, WAL },
-                { WAL,  0,   0,   0,  WAL },
-                { WAL,  0,   0,   0,  WAL },
-                { WAL,  0,   0,   0,  WAL },
-                { WAL, WAL, WAL, WAL, WAL },
-            };
-
             signed int move_check[2] = { CHAR_pos_hul[row], CHAR_pos_hul[col] };
             move_check[row] += movement[row];
             move_check[col] += movement[col];
 
-            if (map[move_check[row]][move_check[col]] == WAL)
+            if (MAP_AREA_hull[move_check[row]][move_check[col]] == WAL)
             {
                 return 0;
             }

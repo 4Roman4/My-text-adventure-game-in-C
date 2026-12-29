@@ -32,7 +32,7 @@
 	<string.h>
 	"./header/character.h"
 
-1798576932 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/logic.c
+1798579609 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/logic.c
 	<ctype.h>
 	<stdio.h>
 	<stdlib.h>
@@ -40,9 +40,9 @@
 	"./header/logic.h"
 	"./header/graphics.h"
 
-1798577311 /home/roman/Plocha/Programming/codeblocks/adventure-game/header/logic.h
+1798579298 /home/roman/Plocha/Programming/codeblocks/adventure-game/header/logic.h
 
-1798578219 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/graphics.c
+1798578896 source:/home/roman/Plocha/Programming/codeblocks/adventure-game/graphics.c
 	<stdio.h>
 	<string.h>
 	"./header/graphics.h"
